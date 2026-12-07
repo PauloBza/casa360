@@ -1,6 +1,6 @@
 // CASA360 V4.0 — servidor Apps Script, vinculado à planilha privada.
 // Cole este arquivo em Código.gs. Acrescente a função configurarCasa360 indicada no chat.
-const CASA_HTML = 'https://raw.githubusercontent.com/PauloBza/casa360/1e40783ec76c5c1fd78004532c6a77e7b3326b31/index.html';
+const CASA_HTML = 'https://raw.githubusercontent.com/PauloBza/casa360/c1e8155e8432429ede6e8d509dcd8da6b9ab85da/index.html';
 const CASA_WIDTHS = {'01_FINANCEIRO':18,'02_ESTOQUE':12,'03_MOVIMENTACOES':13,'04_MANUTENCAO':18,'05_CULTIVO':18,'06_ANIMAIS':12,'07_AGENDA':15,'08_PESSOAS':4,'09_PATRIMONIO':13,'10_DOCUMENTOS':14,'11_CAIXA_DE_ENTRADA':13,'12_HISTORICO':10,'13_CONFIGURACOES':6,'14_CONTAS':10,'15_EXTRATOS':12};
 const CASA_ACCOUNTS_HEADER = ['id','pessoa_id','nome','instituicao','saldo_inicial_brl','data_saldo_inicial','saldo_extrato_brl','data_saldo_extrato','ativo','observacoes'];
 const CASA_MOVES_HEADER = ['id','conta_id','data','direcao','valor_brl','descricao','natureza','status','financeiro_id','entrada_id','origem','observacoes'];
@@ -25,7 +25,7 @@ function doGet() {
   casaDatabase_();
   const res = UrlFetchApp.fetch(CASA_HTML, {muteHttpExceptions:true});
   if (res.getResponseCode() !== 200) throw new Error('Não foi possível carregar a versão fixada do CASA360.');
-  const html = res.getContentText().replace(/<script src="https:\/\/accounts\.google\.com\/gsi\/client"[^>]*><\/script>/g,'');
+  const html = res.getContentText().replace('<head>', '<head><meta name="casa360-mode" content="apps-script">').replace(/<script src="https:\/\/accounts\.google\.com\/gsi\/client"[^>]*><\/script>/g,'');
   return HtmlService.createHtmlOutput(html).setTitle('CASA360 | Central familiar').addMetaTag('viewport','width=device-width, initial-scale=1');
 }
 function casaRead(names) {
