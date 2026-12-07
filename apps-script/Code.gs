@@ -1,6 +1,6 @@
 // CASA360 V4.0 — servidor Apps Script, vinculado à planilha privada.
 // Cole este arquivo em Código.gs. Acrescente a função configurarCasa360 indicada no chat.
-const CASA_HTML = 'https://raw.githubusercontent.com/PauloBza/casa360/c1e8155e8432429ede6e8d509dcd8da6b9ab85da/index.html';
+const CASA_HTML = 'https://raw.githubusercontent.com/PauloBza/casa360/7969651ad5d0368a5f5cd2f58d48aed4f8dcd6e3/apps-script/app.html';
 const CASA_WIDTHS = {'01_FINANCEIRO':18,'02_ESTOQUE':12,'03_MOVIMENTACOES':13,'04_MANUTENCAO':18,'05_CULTIVO':18,'06_ANIMAIS':12,'07_AGENDA':15,'08_PESSOAS':4,'09_PATRIMONIO':13,'10_DOCUMENTOS':14,'11_CAIXA_DE_ENTRADA':13,'12_HISTORICO':10,'13_CONFIGURACOES':6,'14_CONTAS':10,'15_EXTRATOS':12};
 const CASA_ACCOUNTS_HEADER = ['id','pessoa_id','nome','instituicao','saldo_inicial_brl','data_saldo_inicial','saldo_extrato_brl','data_saldo_extrato','ativo','observacoes'];
 const CASA_MOVES_HEADER = ['id','conta_id','data','direcao','valor_brl','descricao','natureza','status','financeiro_id','entrada_id','origem','observacoes'];
